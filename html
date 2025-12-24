@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA Reaction Booster - 1000+ React</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --wa-green: #25D366;
+            --wa-dark: #075E54;
+            --bg-light: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: var(--wa-green);
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--wa-green);
+            outline: none;
+        }
+
+        .emoji-selection {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .emoji-item {
+            border: 2px solid #eee;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: 0.2s;
+            background: #f9f9f9;
+            user-select: none;
+        }
+
+        .emoji-item:hover {
+            border-color: var(--wa-green);
+        }
+
+        .emoji-item.selected {
+            background-color: #e8f9ee;
+            border-color: var(--wa-green);
+            transform: scale(1.1);
+        }
+
+        .btn-submit {
+            background-color: var(--wa-green);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--wa-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* Loading Animation */
+        #status-area {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--wa-green);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>WA React Booster</h1>
+        <p>Tambah 1000+ reaksi secara otomatis ke saluran Anda</p>
+    </div>
+
+    <div class="form-group">
+        <label for="link">Link Chat Saluran:</label>
+        <input type="text" id="link" placeholder="https://whatsapp.com/channel/...">
+    </div>
+
+    <div class="form-group">
+        <label>Pilih 5 Emoji Reaksi:</label>
+        <div class="emoji-selection" id="emojiGrid">
+            <div class="emoji-item" onclick="toggleEmoji(this, '👍')">👍</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '❤️')">❤️</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '😂')">😂</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '😮')">😮</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '😢')">😢</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '🔥')">🔥</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '👏')">👏</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '🎉')">🎉</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '🙏')">🙏</div>
+            <div class="emoji-item" onclick="toggleEmoji(this, '💯')">💯</div>
+        </div>
+        <small id="emoji-count" style="color: #888;">Terpilih: 0/5</small>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="startProcess()" disabled>MULAI PROSES</button>
+
+    <div id="status-area">
+        <div class="loader"></div>
+        <p id="status-text">Menghubungkan ke Server WhatsApp...</p>
+    </div>
+</div>
+
+<script>
+    let selectedEmojis = [];
+
+    function toggleEmoji(element, emoji) {
+        if (selectedEmojis.includes(emoji)) {
+            selectedEmojis = selectedEmojis.filter(e => e !== emoji);
+            element.classList.remove('selected');
+        } else {
+            if (selectedEmojis.length < 5) {
+                selectedEmojis.push(emoji);
+                element.classList.add('selected');
+            } else {
+                alert("Maksimal pilih 5 emoji!");
+            }
+        }
+        
+        document.getElementById('emoji-count').innerText = `Terpilih: ${selectedEmojis.length}/5`;
+        checkForm();
+    }
+
+    function checkForm() {
+        const link = document.getElementById('link').value;
+        const btn = document.getElementById('submitBtn');
+        // Tombol aktif jika link mengandung whatsapp.com dan tepat 5 emoji dipilih
+        btn.disabled = !(link.includes('whatsapp.com') && selectedEmojis.length === 5);
+    }
+
+    document.getElementById('link').addEventListener('input', checkForm);
+
+    function startProcess() {
+        const statusArea = document.getElementById('status-area');
+        const statusText = document.getElementById('status-text');
+        const btn = document.getElementById('submitBtn');
+
+        statusArea.style.display = 'block';
+        btn.style.display = 'none';
+
+        // Simulasi tahapan proses
+        setTimeout(() => { statusText.innerText = "Memverifikasi Link Saluran..."; }, 1500);
+        setTimeout(() => { statusText.innerText = "Mengirim 1000+ Reaksi " + selectedEmojis.join(' ') + "..."; }, 3500);
+        setTimeout(() => { 
+            alert("Berhasil! Reaksi akan masuk secara bertahap dalam 24 jam."); 
+            location.reload();
+        }, 7000);
+    }
+</script>
+
+</body>
+</html> done
